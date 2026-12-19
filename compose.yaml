@@ -2,7 +2,7 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
@@ -15,6 +15,10 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   pulse:
     build: .
@@ -27,6 +31,10 @@ services:
       - ./cookies.txt:/data/cookies.txt
       - whisper_cache:/root/.cache/huggingface
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 3G
 
 volumes:
   postgres_data:
